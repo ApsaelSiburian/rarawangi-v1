@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk - PT Rara Wangi Abadi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .breadcrumb-v2 {
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 2rem;
+    }
+    
+    .breadcrumb-v2 a { color: var(--primary-color); }
+    
+    .catalog-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .filters-sidebar {
+      width: 250px;
+      flex-shrink: 0;
+    }
+    
+    .filter-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--surface-color);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    
+    .filter-header {
+      padding: 1rem;
+      font-weight: 700;
+      background: #F8F8F8;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .filter-body { padding: 1rem; }
+    
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .filter-item input { accent-color: var(--primary-color); }
+
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .price-input {
+      width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem;
+    }
+
+    .catalog-main { flex: 1; }
+    
+    .catalog-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+    
+    .sort-select {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    #no-results {
+      text-align: center;
+      padding: 5rem 3rem;
+      color: var(--text-secondary);
+      background: var(--surface-color);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .catalog-layout { flex-direction: column; }
+      .filters-sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-wrapper">
+    <div class="header-top">
+      <div class="container" style="display: flex; justify-content: space-between;">
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="tentang-kami.html#tentang"><i class="fas fa-globe"></i> Website Resmi Rara Wangi</a>
+          <a href="tentang-kami.html#tentang"><i class="fas fa-award"></i> 100% Kualitas Premium</a>
+          <a href="pusat-bantuan.html#pengiriman"><i class="fas fa-truck"></i> Pengiriman Seluruh Indonesia</a>
+        </div>
+        <div class="header-top-links">
+          <a href="index.html#flash-sale-products"><i class="fas fa-tags"></i> Promo</a>
+          <a href="pusat-bantuan.html#faq"><i class="fas fa-headset"></i> Bantuan</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="header-main container">
+      <a href="index.html" class="logo-brand">
+        <div class="logo-icon">R</div> RaraWangi
+      </a>
+      <div class="header-search">
+        <div class="search-input-group">
+          <input type="text" id="main-search" placeholder="Cari Produk...">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="header-icons">
+        <a href="keranjang.html" class="icon-btn icon-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-count cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="container header-bottom">
+      <a href="tentang-kami.html#tentang"><i class="fas fa-building" style="margin-right: 6px;"></i> Tentang Kami</a>
+      <a href="pusat-bantuan.html#cara-belanja"><i class="fas fa-shopping-bag" style="margin-right: 6px;"></i> Cara Belanja</a>
+      <a href="tentang-kami.html#syarat"><i class="fas fa-file-contract" style="margin-right: 6px;"></i> Syarat & Ketentuan</a>
+      <a href="pusat-bantuan.html#faq"><i class="fas fa-headset" style="margin-right: 6px;"></i> Pusat Bantuan</a>
+    </div>
+  </header>
+
+  <div class="container breadcrumb-v2">
+    <a href="index.html">Beranda</a> <i class="fas fa-chevron-right" style="font-size: 0.6rem; margin: 0 0.5rem;"></i> Kategori Produk
+  </div>
+
+  <main class="container">
+    <div class="catalog-layout mb-8">
+
+      <aside class="filters-sidebar">
+        
+        <div class="filter-card">
+          <div class="filter-header">Kategori</div>
+          <div class="filter-body" id="category-filters">
+            
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <div class="filter-header">Penawaran Khusus</div>
+          <div class="filter-body">
+            <label class="filter-item">
+              <input type="checkbox"> Diskon
+            </label>
+            <label class="filter-item">
+              <input type="checkbox"> Flash Sale
+            </label>
+          </div>
+        </div>
+        
+        <div class="filter-card">
+          <div class="filter-header">Batas Harga</div>
+          <div class="filter-body">
+            <div class="price-range">
+              <input type="number" class="price-input" placeholder="Rp MIN">
+              <span>-</span>
+              <input type="number" class="price-input" placeholder="Rp MAKS">
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <div class="catalog-main">
+        
+        <div class="catalog-top-bar">
+          <div style="font-size: 0.95rem; font-weight: 500;">Menampilkan produk untuk <span id="current-query" style="color:var(--primary-color);">"Semua"</span></div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 0.9rem; color: var(--text-secondary);">Urutkan:</span>
+            <select class="sort-select">
+              <option>Paling Sesuai</option>
+              <option>Ulasan Terbanyak</option>
+              <option>Harga: Rendah ke Tinggi</option>
+              <option>Harga: Tinggi ke Rendah</option>
+            </select>
+          </div>
+        </div>
+        
+        <div id="no-results">
+          <img src="https://assets.tokopedia.net/assets-tokopedia-lite/v2/zeus/kratos/6d4e8c15.svg" style="width: 150px; margin: 0 auto 1.5rem;" alt="Kosong">
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Oops, barangnya tidak ketemu</h3>
+          <p>Coba gunakan kata kunci lain atau hapus filter.</p>
+        </div>
+
+        <div class="product-grid" id="catalog-grid">
+          
+        </div>
+      </div>
+  </main>
+
+  <footer class="footer-v2">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="logo-brand" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <div class="logo-icon" style="width: 28px; height: 28px; font-size: 1rem;">R</div> RaraWangi
+        </h2>
+        <p style="color: #ffffff; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem;">
+          PT Rara Wangi Abadi adalah supplier utama kebutuhan kebersihan rumah tangga dan industri. Kami menjamin kualitas terbaik dengan harga pabrik.
+        </p>
+        <p style="color: #ffffff; font-size: 0.9rem;">
+          <i class="fas fa-map-marker-alt"></i> Jl. Pancasila Simpang Rawa Cangkuk No. 34 Medan Denai.
+        </p>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Jelajahi RWA</h3>
+        <div class="footer-links">
+          <a href="tentang-kami.html#tentang">Tentang Kami</a>
+          <a href="tentang-kami.html#karir">Karir</a>
+          <a href="tentang-kami.html#privasi">Kebijakan Privasi</a>
+          <a href="tentang-kami.html#syarat">Syarat & Ketentuan</a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Bantuan</h3>
+        <div class="footer-links">
+          <a href="pusat-bantuan.html#faq">Pusat Bantuan</a>
+          <a href="pusat-bantuan.html#cara-belanja">Cara Belanja</a>
+          <a href="pusat-bantuan.html#pengiriman">Pengiriman</a>
+          <a href="pusat-bantuan.html#lacak">Lacak Pesanan</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Ikuti Kami</h3>
+        <div class="footer-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-facebook-f" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-instagram" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-tiktok" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> TikTok</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-whatsapp" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> WhatsApp</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-twitter" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> X (Twitter)</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title" style="margin-bottom: 0.75rem;">Pembayaran</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">Alfa<span style="color: #0284c7 !important;">mart</span></span></div>
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">A <span style="color: #1e3a8a !important;">Alfamidi</span></span></div>
+          <div class="footer-logo-card"><span style="background: #2563eb !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">AMEX</span></div>
+          <div class="footer-logo-card"><span style="color: #0066AE !important; font-weight: 900; font-style: italic;">BCA</span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">BNI</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;">BRI</span></div>
+          <div class="footer-logo-card"><span style="color: #0d9488 !important; font-weight: 900;">BSI</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">CIMB</span></div>
+          <div class="footer-logo-card"><span style="background: #f97316 !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">DANDAN</span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">Indo<span style="color: #dc2626 !important;">maret</span></span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;">JCB</span></div>
+          <div class="footer-logo-card"><span style="color: #1e3a8a !important; font-weight: 900;">mandiri</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;">SeaBank</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;"><i class="fas fa-wallet" style="color: #ea580c !important;"></i> SPay</span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic; font-size: 0.85rem;">VISA</span></div>
+          <div class="footer-logo-card"><span style="color: #10b981 !important; font-weight: 900;">QRIS</span></div>
+        </div>
+
+        <h3 class="footer-title" style="margin-bottom: 0.75rem; margin-top: 1.25rem;">Pengiriman</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ec4899 !important; font-weight: 900;">anter<span style="color: #f97316 !important;">aja</span></span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-dove" style="color: #0284c7 !important;"></i> Bluebird</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;"><i class="fas fa-motorcycle" style="color: #16a34a !important;"></i> gosend</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 800;">Grab<span style="font-weight:400;">Express</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">iD<span style="color:#1e293b !important; font-size:0.6rem;">EXPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">indo<span style="color:#dc2626 !important;">paket</span></span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic;">JNE</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900; font-style: italic;">J&amp;T<span style="color:#1e293b !important; font-size:0.6rem;">CARGO</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">ninja<span style="color:#1e293b !important; font-size:0.6rem;">XPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">POS<span style="color:#1e3a8a !important;">IND</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">SENTRAL</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">SICEPAT</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900; font-style: italic;">SPX</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-truck" style="color: #0284c7 !important;"></i> KARGO</span></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container text-center mt-8" style="color: #ffffff; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1.5rem;">
+      &copy; 2026 PT Rara Wangi Abadi. Dikembangkan untuk Tugas Akhir.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const catalogGrid = document.getElementById('catalog-grid');
+      const categoryFilters = document.getElementById('category-filters');
+      const searchInput = document.getElementById('main-search');
+      const noResults = document.getElementById('no-results');
+      const queryText = document.getElementById('current-query');
+      
+      const categories = JSON.parse(localStorage.getItem('rwa_categories')) || [];
+      const allProducts = JSON.parse(localStorage.getItem('rwa_products')) || [];
+      
+      let currentCategory = new URLSearchParams(window.location.search).get('category') || 'all';
+      let searchQuery = new URLSearchParams(window.location.search).get('q') || '';
+      if (searchQuery && searchInput) {
+        searchInput.value = searchQuery;
+      }
+
+      categoryFilters.innerHTML = `
+        <label class="filter-item">
+          <input type="radio" name="category" value="all" ${currentCategory === 'all' ? 'checked' : ''}>
+          Semua Kategori
+        </label>
+        ${categories.map(c => `
+          <label class="filter-item">
+            <input type="radio" name="category" value="${c.id}" ${currentCategory === c.id ? 'checked' : ''}>
+            ${c.name}
+          </label>
+        `).join('')}
+      `;
+
+      const renderProducts = () => {
+        let filtered = allProducts;
+        
+        if (currentCategory !== 'all') {
+          filtered = filtered.filter(p => p.category === currentCategory);
+          queryText.textContent = `"${categories.find(c => c.id === currentCategory)?.name || currentCategory}"`;
+        } else {
+          queryText.textContent = '"Semua Kategori"';
+        }
+        
+        if (searchQuery) {
+          filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+          queryText.textContent = `"${searchQuery}"`;
+        }
+
+        if (filtered.length === 0) {
+          catalogGrid.style.display = 'none';
+          noResults.style.display = 'block';
+        } else {
+          catalogGrid.style.display = 'grid';
+          noResults.style.display = 'none';
+          catalogGrid.innerHTML = filtered.map(p => createProductCard(p)).join('');
+        }
+      };
+
+      categoryFilters.addEventListener('change', (e) => {
+        if (e.target.name === 'category') {
+          currentCategory = e.target.value;
+          const url = new URL(window.location);
+          if (currentCategory === 'all') url.searchParams.delete('category');
+          else url.searchParams.set('category', currentCategory);
+          window.history.pushState({}, '', url);
+          renderProducts();
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

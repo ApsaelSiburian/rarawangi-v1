@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pesanan - Admin RWA</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo-icon">R</div>
+      Admin RWA
+    </div>
+    <nav class="admin-nav">
+      <a href="index.html" class="admin-nav-link"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="produk.html" class="admin-nav-link"><i class="fas fa-box"></i> Produk</a>
+      <a href="pesanan.html" class="admin-nav-link active"><i class="fas fa-shopping-cart"></i> Pesanan</a>
+      <a href="../index.html" class="admin-nav-link" style="margin-top: auto; color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+    </nav>
+  </aside>
+
+  <div class="admin-content">
+    <header class="admin-header">
+      <h2 style="font-size: 1.25rem;">Kelola Pesanan</h2>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 style="font-size: 1.125rem;">Daftar Pesanan Masuk</h3>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Tanggal</th>
+              <th>Total Tagihan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const orders = JSON.parse(localStorage.getItem('rwa_orders')) || [];
+      const tbody = document.getElementById('orders-table-body');
+
+      window.updateStatus = (orderId) => {
+        const orderIndex = orders.findIndex(o => o.id === orderId);
+        if (orderIndex > -1) {
+          orders[orderIndex].status = 'selesai';
+          localStorage.setItem('rwa_orders', JSON.stringify(orders));
+          window.location.reload();
+        }
+      };
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 2rem;">Belum ada pesanan</td></tr>`;
+      } else {
+        const sortedOrders = [...orders].reverse();
+        tbody.innerHTML = sortedOrders.map(o => `
+          <tr>
+            <td style="font-weight: 600;">${o.id}</td>
+            <td>${new Date(o.date).toLocaleDateString('id-ID')}</td>
+            <td>${formatCurrency(o.total)}</td>
+            <td>
+              <span class="badge ${o.status === 'pending' ? 'badge-warning' : 'badge-success'}">
+                ${o.status.toUpperCase()}
+              </span>
+            </td>
+            <td>
+              ${o.status === 'pending' 
+                ? `<button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="updateStatus('${o.id}')">Tandai Selesai</button>` 
+                : `<span style="color: var(--text-secondary); font-size: 0.875rem;"><i class="fas fa-check"></i> Selesai</span>`
+              }
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

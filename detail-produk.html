@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk - PT Rara Wangi Abadi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .breadcrumb-v2 {
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+    
+    .breadcrumb-v2 a { color: var(--primary-color); font-weight: 500; }
+    
+    .product-detail-layout {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .gallery-col {
+      width: 350px;
+      flex-shrink: 0;
+    }
+    .main-image {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .info-col {
+      flex: 1;
+    }
+    .detail-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+    .detail-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .detail-price-box {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tabs-nav {
+      display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 1.5rem; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .tab-link {
+      padding: 0.75rem 1.25rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tab-link:hover { color: var(--primary-color); }
+    .tab-link.active {
+      color: var(--primary-color); border-bottom-color: var(--primary-color); background: rgba(0, 166, 81, 0.05); border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    
+    .tab-content { font-size: 0.95rem; line-height: 1.6; color: var(--text-primary); min-height: 250px; }
+    .tab-pane { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+    .spec-table td { padding: 0.65rem 0; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    .spec-table td:first-child { width: 150px; color: var(--text-secondary); font-weight: 500; }
+    .spec-table td:last-child { font-weight: 600; color: var(--text-primary); }
+    
+    .guide-box { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 1.25rem; }
+    .guide-title { font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+
+    .action-col {
+      width: 300px;
+      flex-shrink: 0;
+    }
+    .floating-box {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 100px;
+    }
+    .box-title { font-weight: 700; margin-bottom: 1rem; }
+    
+    .qty-selector {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-color); background: white; cursor: pointer;
+    }
+    .qty-input { width: 40px; text-align: center; border: none; font-weight: 600; outline: none; }
+    
+    @media (max-width: 900px) {
+      .product-detail-layout { flex-direction: column; }
+      .gallery-col, .action-col { width: 100%; }
+      .floating-box { position: static; box-shadow: none; border-color: transparent; border-top: 1px solid var(--border-color); border-radius: 0; padding: 1.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-wrapper">
+    <div class="header-top">
+      <div class="container" style="display: flex; justify-content: space-between;">
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="tentang-kami.html#tentang"><i class="fas fa-globe"></i> Website Resmi Rara Wangi</a>
+          <a href="tentang-kami.html#tentang"><i class="fas fa-award"></i> 100% Kualitas Premium</a>
+          <a href="pusat-bantuan.html#pengiriman"><i class="fas fa-truck"></i> Pengiriman Seluruh Indonesia</a>
+        </div>
+        <div class="header-top-links">
+          <a href="index.html#flash-sale-products"><i class="fas fa-tags"></i> Promo</a>
+          <a href="pusat-bantuan.html#faq"><i class="fas fa-headset"></i> Bantuan</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="header-main container">
+      <a href="index.html" class="logo-brand">
+        <div class="logo-icon">R</div> RaraWangi
+      </a>
+      <div class="header-search">
+        <div class="search-input-group">
+          <input type="text" placeholder="Cari Produk...">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="header-icons">
+        <a href="keranjang.html" class="icon-btn icon-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-count cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="container header-bottom">
+      <a href="tentang-kami.html#tentang"><i class="fas fa-building" style="margin-right: 6px;"></i> Tentang Kami</a>
+      <a href="pusat-bantuan.html#cara-belanja"><i class="fas fa-shopping-bag" style="margin-right: 6px;"></i> Cara Belanja</a>
+      <a href="tentang-kami.html#syarat"><i class="fas fa-file-contract" style="margin-right: 6px;"></i> Syarat & Ketentuan</a>
+      <a href="pusat-bantuan.html#faq"><i class="fas fa-headset" style="margin-right: 6px;"></i> Pusat Bantuan</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="product-detail-wrapper">
+      
+    </div>
+  </main>
+
+  <footer class="footer-v2">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="logo-brand" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <div class="logo-icon" style="width: 28px; height: 28px; font-size: 1rem;">R</div> RaraWangi
+        </h2>
+        <p style="color: #ffffff; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem;">
+          PT Rara Wangi Abadi adalah supplier utama kebutuhan kebersihan rumah tangga dan industri. Kami menjamin kualitas terbaik dengan harga pabrik.
+        </p>
+        <p style="color: #ffffff; font-size: 0.9rem;">
+          <i class="fas fa-map-marker-alt"></i> Jl. Pancasila Simpang Rawa Cangkuk No. 34 Medan Denai.
+        </p>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Jelajahi RWA</h3>
+        <div class="footer-links">
+          <a href="tentang-kami.html#tentang">Tentang Kami</a>
+          <a href="tentang-kami.html#karir">Karir</a>
+          <a href="tentang-kami.html#privasi">Kebijakan Privasi</a>
+          <a href="tentang-kami.html#syarat">Syarat & Ketentuan</a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Bantuan</h3>
+        <div class="footer-links">
+          <a href="pusat-bantuan.html#faq">Pusat Bantuan</a>
+          <a href="pusat-bantuan.html#cara-belanja">Cara Belanja</a>
+          <a href="pusat-bantuan.html#pengiriman">Pengiriman</a>
+          <a href="pusat-bantuan.html#lacak">Lacak Pesanan</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Ikuti Kami</h3>
+        <div class="footer-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-facebook-f" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-instagram" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-tiktok" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> TikTok</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-whatsapp" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> WhatsApp</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-twitter" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> X (Twitter)</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title" style="margin-bottom: 0.75rem;">Pembayaran</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">Alfa<span style="color: #0284c7 !important;">mart</span></span></div>
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">A <span style="color: #1e3a8a !important;">Alfamidi</span></span></div>
+          <div class="footer-logo-card"><span style="background: #2563eb !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">AMEX</span></div>
+          <div class="footer-logo-card"><span style="color: #0066AE !important; font-weight: 900; font-style: italic;">BCA</span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">BNI</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;">BRI</span></div>
+          <div class="footer-logo-card"><span style="color: #0d9488 !important; font-weight: 900;">BSI</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">CIMB</span></div>
+          <div class="footer-logo-card"><span style="background: #f97316 !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">DANDAN</span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">Indo<span style="color: #dc2626 !important;">maret</span></span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;">JCB</span></div>
+          <div class="footer-logo-card"><span style="color: #1e3a8a !important; font-weight: 900;">mandiri</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;">SeaBank</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;"><i class="fas fa-wallet" style="color: #ea580c !important;"></i> SPay</span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic; font-size: 0.85rem;">VISA</span></div>
+          <div class="footer-logo-card"><span style="color: #10b981 !important; font-weight: 900;">QRIS</span></div>
+        </div>
+
+        <h3 class="footer-title" style="margin-bottom: 0.75rem; margin-top: 1.25rem;">Pengiriman</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ec4899 !important; font-weight: 900;">anter<span style="color: #f97316 !important;">aja</span></span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-dove" style="color: #0284c7 !important;"></i> Bluebird</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;"><i class="fas fa-motorcycle" style="color: #16a34a !important;"></i> gosend</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 800;">Grab<span style="font-weight:400;">Express</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">iD<span style="color:#1e293b !important; font-size:0.6rem;">EXPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">indo<span style="color:#dc2626 !important;">paket</span></span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic;">JNE</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900; font-style: italic;">J&amp;T<span style="color:#1e293b !important; font-size:0.6rem;">CARGO</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">ninja<span style="color:#1e293b !important; font-size:0.6rem;">XPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">POS<span style="color:#1e3a8a !important;">IND</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">SENTRAL</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">SICEPAT</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900; font-style: italic;">SPX</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-truck" style="color: #0284c7 !important;"></i> KARGO</span></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container text-center mt-8" style="color: #ffffff; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1.5rem;">
+      &copy; 2026 PT Rara Wangi Abadi. Dikembangkan untuk Tugas Akhir.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+      const wrapper = document.getElementById('product-detail-wrapper');
+      
+      const products = JSON.parse(localStorage.getItem('rwa_products')) || [];
+      const product = products.find(p => p.id === productId);
+      
+      if (!product) {
+        wrapper.innerHTML = `<div class="text-center" style="padding: 5rem 0;"><h2>Produk tidak ditemukan</h2></div>`;
+        return;
+      }
+      
+      document.title = `${product.name} - PT Rara Wangi Abadi`;
+      
+      const origPriceHtml = product.originalPrice ? `<span style="font-size: 1rem; text-decoration: line-through; color: var(--text-secondary); font-weight: normal;">${formatCurrency(product.originalPrice)}</span>` : '';
+      const discHtml = product.discount > 0 ? `<span class="discount-badge" style="position:static; border-radius: 4px; padding: 2px 6px;">${product.discount}%</span>` : '';
+
+      let relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id);
+      if (relatedProducts.length < 4) {
+        const others = products.filter(p => p.id !== product.id && !relatedProducts.some(rp => rp.id === p.id));
+        relatedProducts = relatedProducts.concat(others.slice(0, 4 - relatedProducts.length));
+      }
+
+      wrapper.innerHTML = `
+        <div class="breadcrumb-v2">
+          <a href="index.html">Beranda</a> &raquo; 
+          <a href="produk.html">Kategori</a> &raquo; 
+          <span style="font-weight: 500; color: var(--text-primary); text-transform: capitalize;">${product.category.replace('-', ' ')}</span>
+        </div>
+
+        <div class="product-detail-layout">
+          
+          <div class="gallery-col">
+            <div class="main-image">
+              <img src="${product.image}" alt="${product.name}">
+            </div>
+          </div>
+
+          <div class="info-col">
+            <h1 class="detail-title">${product.name}</h1>
+            
+            <div class="detail-stats">
+              <span>Terjual <span style="font-weight:600; color:var(--text-primary)">${formatNumber(product.sold)}</span></span>
+              <span>•</span>
+              <span style="display:flex; align-items:center; gap:4px;">
+                <i class="fas fa-star rating-star"></i>
+                <span style="font-weight:600; color:var(--text-primary)">${product.rating}</span>
+                (100+ ulasan)
+              </span>
+            </div>
+            
+            <div class="detail-price-box">
+              ${formatCurrency(product.price)}
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                ${discHtml}
+                ${origPriceHtml}
+              </div>
+            </div>
+            
+            <div class="tabs-nav">
+              <div class="tab-link active" data-tab="detail"><i class="fas fa-list-ul"></i> Detail & Spesifikasi</div>
+              <div class="tab-link" data-tab="info"><i class="fas fa-info-circle"></i> Info Penting & Panduan</div>
+              <div class="tab-link" data-tab="shipping"><i class="fas fa-shield-alt"></i> Garansi & Pengiriman</div>
+            </div>
+            
+            <div class="tab-content">
+              
+              <div class="tab-pane" id="tab-pane-detail" style="display: block;">
+                <table class="spec-table">
+                  <tr>
+                    <td>Kondisi</td>
+                    <td><span style="background: rgba(0,166,81,0.1); color: var(--primary-color); padding: 2px 8px; border-radius: 4px;">Baru (Original 100%)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Min. Pemesanan</td>
+                    <td>1 Buah / Kemasan</td>
+                  </tr>
+                  <tr>
+                    <td>Kategori</td>
+                    <td style="text-transform: capitalize; color: var(--primary-color);">${product.category.replace('-', ' ')}</td>
+                  </tr>
+                  <tr>
+                    <td>Kemasan</td>
+                    <td>Segel Pabrik (Anti-Bocor & Aman)</td>
+                  </tr>
+                  <tr>
+                    <td>Stok Gudang</td>
+                    <td>Tersedia (${product.stock} pcs)</td>
+                  </tr>
+                </table>
+                
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Keunggulan Produk:</h4>
+                <ul style="padding-left: 1.2rem; margin-bottom: 1.5rem; color: var(--text-primary);">
+                  <li style="margin-bottom: 0.4rem;">Formulasi konsentrat aktif berkualitas tinggi dengan daya bersih maksimal.</li>
+                  <li style="margin-bottom: 0.4rem;">Mengandung ekstrak keharuman alami yang tahan lama dan menyegarkan.</li>
+                  <li style="margin-bottom: 0.4rem;">Ramah lingkungan dan lembut di tangan, aman untuk penggunaan rutin setiap hari.</li>
+                  <li style="margin-bottom: 0.4rem;">Harga distributor grosir pabrik, sangat cocok untuk penggunaan pribadi maupun agen/usaha balik jual.</li>
+                </ul>
+                
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Deskripsi Lengkap:</h4>
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); line-height: 1.7;">
+                  ${product.description}
+                </div>
+              </div>
+
+              <div class="tab-pane" id="tab-pane-info" style="display: none;">
+                <div class="guide-box">
+                  <div class="guide-title"><i class="fas fa-book-open"></i> Panduan Penggunaan (Cara Pakai):</div>
+                  <ol style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--text-primary);">
+                    <li style="margin-bottom: 0.5rem;"><strong>Takaran Ideal:</strong> Tuangkan cairan secukupnya ke dalam wadah (perbandingan normal 1:5 sampai 1:10 dengan air bersih, sesuaikan dengan tingkat noda/kotoran).</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Aplikasi:</strong> Gunakan spons, lap microfiber, atau alat pel pembersih untuk mengaplikasikan cairan pada permukaan.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Bilas / Keringkan:</strong> Gosok secara merata lalu bilas dengan air bersih hingga bersih mengkilap dan bebas busa.</li>
+                  </ol>
+                </div>
+
+                <div class="guide-box" style="border-left: 4px solid #e67e22;">
+                  <div class="guide-title" style="color: #e67e22;"><i class="fas fa-exclamation-triangle"></i> Peringatan Keamanan & K3:</div>
+                  <ul style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--text-primary);">
+                    <li style="margin-bottom: 0.4rem;">Jauhkan dari jangkauan anak-anak dan hewan peliharaan.</li>
+                    <li style="margin-bottom: 0.4rem;">Hindari kontak langsung dengan mata. Jika terkena mata, segera bilas dengan air bersih mengalir selama 15 menit.</li>
+                    <li style="margin-bottom: 0.4rem;">Hanya untuk pemakaian luar / pembersih (jangan ditelan/diminum).</li>
+                  </ul>
+                </div>
+
+                <div class="guide-box" style="border-left: 4px solid #2980b9;">
+                  <div class="guide-title" style="color: #2980b9;"><i class="fas fa-temperature-low"></i> Saran Penyimpanan:</div>
+                  <p style="color: var(--text-primary); margin-top: 0.3rem;">Simpan kemasan di tempat yang sejuk dan kering pada suhu ruangan (di bawah 30°C). Hindari paparan sinar matahari langsung agar aroma wangi dan kualitas formula konsentrat tetap terjaga maksimal.</p>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="tab-pane-shipping" style="display: none;">
+                <div class="guide-box">
+                  <div class="guide-title"><i class="fas fa-shipping-fast"></i> Ketentuan Pengiriman:</div>
+                  <ul style="padding-left: 1.2rem; margin-top: 0.5rem; color: var(--text-primary);">
+                    <li style="margin-bottom: 0.4rem;"><strong>Pengiriman Hari yang Sama:</strong> Pesanan yang masuk sebelum pukul 15.00 WIB akan diproses dan dikirim pada hari yang sama.</li>
+                    <li style="margin-bottom: 0.4rem;"><strong>Packing Super Aman:</strong> Semua pengiriman cairan dilengkapi dengan perlindungan plastik pembungkus kemasan anti-bocor, bubble wrap ekstra tebal, dan kardus pelindung khusus.</li>
+                    <li style="margin-bottom: 0.4rem;"><strong>Pengiriman Partai / Grosir:</strong> Menerima pengiriman via kargo darat maupun laut untuk pesanan grosir partai besar ke seluruh Indonesia.</li>
+                  </ul>
+                </div>
+
+                <div class="guide-box" style="border-left: 4px solid var(--primary-color); background: rgba(0,166,81,0.03);">
+                  <div class="guide-title"><i class="fas fa-shield-alt"></i> Garansi 100% Rara Wangi Abadi:</div>
+                  <p style="color: var(--text-primary); margin-top: 0.3rem;">Kami menjamin keaslian dan kualitas produk 100%. Jika barang yang Anda terima mengalami kerusakan, kebocoran parah saat pengiriman, atau tidak sesuai pesanan, silakan ajukan klaim retur/tukar baru kepada admin kami dengan menyertakan video unboxing. <strong>Jaminan ganti barang baru atau uang kembali tanpa ribet!</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-col">
+            <div class="floating-box">
+              <h3 class="box-title">Atur jumlah dan catatan</h3>
+              <div class="qty-selector">
+                <button class="qty-btn" id="btn-min"><i class="fas fa-minus" style="font-size: 0.7rem;"></i></button>
+                <input type="text" class="qty-input" value="1" id="qty-val" readonly>
+                <button class="qty-btn" id="btn-plus"><i class="fas fa-plus" style="font-size: 0.7rem;"></i></button>
+                <span style="font-size: 0.85rem;">Stok: <strong>${product.stock}</strong></span>
+              </div>
+              
+              <div style="display:flex; justify-content:space-between; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <span>Subtotal</span>
+                <span style="font-weight:700; color:var(--text-primary); font-size: 1.1rem;" id="subtotal-val">${formatCurrency(product.price)}</span>
+              </div>
+              
+              <button onclick="addCurrentToCart('${product.id}', event)" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-weight: 700; cursor: pointer;" ${product.stock <= 0 ? 'disabled' : ''}>
+                + Keranjang
+              </button>
+              <button onclick="buyNow('${product.id}', event)" class="btn btn-outline" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem; border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; background: white; cursor: pointer;" ${product.stock <= 0 ? 'disabled' : ''}>
+                Beli Langsung
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="related-products-section" style="margin-top: 4rem; border-top: 1px solid var(--border-color); padding-top: 3rem; margin-bottom: 3rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-boxes" style="color: var(--primary-color);"></i> Produk Terkait yang Serupa
+          </h2>
+          <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+            ${relatedProducts.map(p => typeof createProductCard === 'function' ? createProductCard(p) : '').join('')}
+          </div>
+        </div>
+      `;
+
+      let qty = 1;
+      const btnMin = document.getElementById('btn-min');
+      const btnPlus = document.getElementById('btn-plus');
+      const inputQty = document.getElementById('qty-val');
+      const subtotalVal = document.getElementById('subtotal-val');
+
+      const updatePricing = () => {
+        inputQty.value = qty;
+        subtotalVal.textContent = formatCurrency(product.price * qty);
+      };
+
+      if(btnMin && btnPlus) {
+        btnPlus.addEventListener('click', () => {
+          if (qty < product.stock) { qty++; updatePricing(); }
+        });
+        btnMin.addEventListener('click', () => {
+          if (qty > 1) { qty--; updatePricing(); }
+        });
+      }
+
+      const tabLinks = wrapper.querySelectorAll('.tab-link');
+      const tabPanes = wrapper.querySelectorAll('.tab-pane');
+      tabLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          tabLinks.forEach(l => l.classList.remove('active'));
+          tabPanes.forEach(p => p.style.display = 'none');
+          
+          link.classList.add('active');
+          const target = link.getAttribute('data-tab');
+          const targetPane = document.getElementById(`tab-pane-${target}`);
+          if (targetPane) targetPane.style.display = 'block';
+        });
+      });
+
+      window.addCurrentToCart = (pId, e) => {
+        const qtyVal = document.getElementById('qty-val');
+        const selectedQty = qtyVal ? (parseInt(qtyVal.value, 10) || 1) : 1;
+        addToCart(pId, e, selectedQty);
+      };
+
+      window.buyNow = (pId, e) => {
+        if (e && typeof e.preventDefault === 'function') {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        const qtyVal = document.getElementById('qty-val');
+        const selectedQty = qtyVal ? (parseInt(qtyVal.value, 10) || 1) : 1;
+        
+        let currentCart = JSON.parse(localStorage.getItem('rwa_cart')) || [];
+        const existingItem = currentCart.find(item => item.id === pId);
+        if (existingItem) {
+          existingItem.quantity = selectedQty;
+        } else {
+          currentCart.push({ ...product, quantity: selectedQty });
+        }
+        localStorage.setItem('rwa_cart', JSON.stringify(currentCart));
+        window.location.href = 'checkout.html';
+      };
+    });
+  </script>
+</body>
+</html>

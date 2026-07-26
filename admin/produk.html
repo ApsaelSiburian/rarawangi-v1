@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Produk - Admin RWA</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo-icon">R</div>
+      Admin RWA
+    </div>
+    <nav class="admin-nav">
+      <a href="index.html" class="admin-nav-link"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="produk.html" class="admin-nav-link active"><i class="fas fa-box"></i> Produk</a>
+      <a href="pesanan.html" class="admin-nav-link"><i class="fas fa-shopping-cart"></i> Pesanan</a>
+      <a href="../index.html" class="admin-nav-link" style="margin-top: auto; color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+    </nav>
+  </aside>
+
+  <div class="admin-content">
+    <header class="admin-header">
+      <h2 style="font-size: 1.25rem;">Kelola Produk</h2>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 style="font-size: 1.125rem;">Daftar Produk</h3>
+          <button class="btn btn-primary" onclick="alert('Fitur Tambah Produk disimulasikan')"><i class="fas fa-plus"></i> Tambah Produk</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Gambar</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body">
+            
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const products = JSON.parse(localStorage.getItem('rwa_products')) || [];
+      const tbody = document.getElementById('product-table-body');
+      
+      if (products.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center" style="padding: 2rem;">Tidak ada produk</td></tr>`;
+      } else {
+        tbody.innerHTML = products.map(p => `
+          <tr>
+            <td>
+              <img src="${p.image}" alt="${p.name}" style="width: 50px; height: 50px; border-radius: 4px; object-fit: cover;">
+            </td>
+            <td style="font-weight: 500;">${p.name}</td>
+            <td style="text-transform: capitalize;">${p.category.replace('-', ' ')}</td>
+            <td>${formatCurrency(p.price)}</td>
+            <td>
+               <span style="color: ${p.stock < 20 ? 'var(--danger-color)' : 'inherit'}; font-weight: 600;">
+                 ${p.stock}
+               </span>
+            </td>
+            <td>
+              <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.875rem; margin-right: 0.5rem;" onclick="alert('Simulasi Edit ${p.name}')"><i class="fas fa-edit"></i></button>
+              <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.875rem; color: white; background: var(--danger-color);" onclick="alert('Simulasi Hapus ${p.name}')"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Rara Wangi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo-icon">R</div>
+      Admin RWA
+    </div>
+    <nav class="admin-nav">
+      <a href="index.html" class="admin-nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="produk.html" class="admin-nav-link"><i class="fas fa-box"></i> Produk</a>
+      <a href="pesanan.html" class="admin-nav-link"><i class="fas fa-shopping-cart"></i> Pesanan</a>
+      <a href="../index.html" class="admin-nav-link" style="margin-top: auto; color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+    </nav>
+  </aside>
+
+  <div class="admin-content">
+    <header class="admin-header">
+      <h2 style="font-size: 1.25rem;">Dashboard Ringkasan</h2>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span style="font-weight: 500;">Admin Rara Wangi</span>
+        <div style="width: 35px; height: 35px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+          <div class="stat-info">
+            <h4>Total Pendapatan</h4>
+            <div class="stat-value" id="stat-revenue">Rp 0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+          <div class="stat-info">
+            <h4>Pesanan Baru</h4>
+            <div class="stat-value" id="stat-orders">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-box"></i></div>
+          <div class="stat-info">
+            <h4>Total Produk</h4>
+            <div class="stat-value" id="stat-products">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 style="font-size: 1.125rem;">Pesanan Terbaru</h3>
+          <a href="pesanan.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Lihat Semua</a>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Tanggal</th>
+              <th>Total Tagihan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="recent-orders">
+            
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const orders = JSON.parse(localStorage.getItem('rwa_orders')) || [];
+      const products = JSON.parse(localStorage.getItem('rwa_products')) || [];
+
+      document.getElementById('stat-products').textContent = products.length;
+      document.getElementById('stat-orders').textContent = orders.length;
+      
+      const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('stat-revenue').textContent = formatCurrency(totalRevenue);
+
+      const tbody = document.getElementById('recent-orders');
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 2rem;">Belum ada pesanan</td></tr>`;
+      } else {
+        const recent = [...orders].reverse().slice(0, 5);
+        tbody.innerHTML = recent.map(o => `
+          <tr>
+            <td style="font-weight: 600;">${o.id}</td>
+            <td>${new Date(o.date).toLocaleDateString('id-ID')}</td>
+            <td>${formatCurrency(o.total)}</td>
+            <td>
+              <span class="badge ${o.status === 'pending' ? 'badge-warning' : 'badge-success'}">
+                ${o.status.toUpperCase()}
+              </span>
+            </td>
+            <td>
+              <a href="pesanan.html" style="color: var(--primary-color);"><i class="fas fa-eye"></i> Detail</a>
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

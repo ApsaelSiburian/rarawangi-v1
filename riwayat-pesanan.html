@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat & Detail Pesanan - PT Rara Wangi Abadi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .orders-page-container {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+      margin: 2.5rem 0 4rem;
+    }
+    
+    @media (max-width: 900px) {
+      .orders-page-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      height: fit-content;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-email {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-light);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-menu {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+
+    .profile-menu-item {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .profile-menu-item.active, .profile-menu-item:hover {
+      background: #f0fdfa;
+      color: var(--primary-color);
+    }
+
+    .orders-content {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .orders-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .order-tab-btn {
+      padding: 0.75rem 1.25rem;
+      border: none;
+      background: none;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .order-tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .order-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .order-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .order-id {
+      font-weight: 800;
+      color: var(--primary-color);
+      font-size: 1.05rem;
+    }
+
+    .order-date {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .order-status-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-pending { background: #fef9c3; color: #854d0e; }
+    .status-processing { background: #e0f2fe; color: #0369a1; }
+    .status-shipped { background: #f3e8ff; color: #6b21a8; }
+    .status-completed { background: #dcfce7; color: #166534; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+    .order-item-preview {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-color);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .stepper-container {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .stepper-line {
+      position: absolute;
+      top: 15px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: var(--border-color);
+      z-index: 1;
+    }
+
+    .stepper-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 25%;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .stepper-step.active .step-circle {
+      border-color: var(--primary-color);
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .stepper-step.completed .step-circle {
+      border-color: var(--primary-color);
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .stepper-step.active .step-label, .stepper-step.completed .step-label {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .payment-action-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-wrapper">
+    <div class="header-top">
+      <div class="container" style="display: flex; justify-content: space-between;">
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="tentang-kami.html#tentang"><i class="fas fa-globe"></i> Website Resmi Rara Wangi</a>
+          <a href="tentang-kami.html#tentang"><i class="fas fa-award"></i> 100% Kualitas Premium</a>
+          <a href="pusat-bantuan.html#pengiriman"><i class="fas fa-truck"></i> Pengiriman Seluruh Indonesia</a>
+        </div>
+        <div class="header-top-links">
+          <a href="index.html#flash-sale-products"><i class="fas fa-tags"></i> Promo</a>
+          <a href="pusat-bantuan.html#faq"><i class="fas fa-headset"></i> Bantuan</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="header-main container">
+      <a href="index.html" class="logo-brand">
+        <div class="logo-icon">R</div>
+        RaraWangi
+      </a>
+      
+      <div style="flex: 1; text-align: center; font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">
+        Riwayat & Detail Pesanan
+      </div>
+
+      <div class="header-icons">
+        <a href="keranjang.html" class="icon-btn icon-cart" title="Keranjang Belanja">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-count cart-badge" style="display: none;">0</span>
+        </a>
+        <a href="index.html" class="btn btn-outline" style="border: 1px solid var(--primary-color); color: var(--primary-color); padding: 0.4rem 1rem; font-weight: 700;">
+          <i class="fas fa-home"></i> Beranda
+        </a>
+      </div>
+    </div>
+    
+    <div class="container header-bottom">
+      <a href="tentang-kami.html#tentang"><i class="fas fa-building" style="margin-right: 6px;"></i> Tentang Kami</a>
+      <a href="pusat-bantuan.html#cara-belanja"><i class="fas fa-shopping-bag" style="margin-right: 6px;"></i> Cara Belanja</a>
+      <a href="tentang-kami.html#syarat"><i class="fas fa-file-contract" style="margin-right: 6px;"></i> Syarat & Ketentuan</a>
+      <a href="pusat-bantuan.html#faq"><i class="fas fa-headset" style="margin-right: 6px;"></i> Pusat Bantuan</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="new-order-banner" style="display: none; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: var(--radius-md); padding: 1rem 1.5rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: #10b981; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div>
+          <h4 style="font-size: 1.05rem; font-weight: 800; color: #065f46; margin: 0;">Pesanan Baru Berhasil Dibuat!</h4>
+          <p style="font-size: 0.85rem; color: #047857; margin: 0;">Silakan selesaikan instruksi pembayaran di bawah ini agar pesanan Anda segera diproses oleh Admin.</p>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById('new-order-banner').style.display='none'" style="background: none; border: none; color: #065f46; font-weight: 700; cursor: pointer;"><i class="fas fa-times"></i> Tutup</button>
+    </div>
+
+    <div class="orders-page-container">
+      
+      <aside class="profile-card">
+        <div class="profile-avatar"><i class="fas fa-user"></i></div>
+        <h2 class="profile-name" id="user-display-name">Septiana Laoli</h2>
+        <div class="profile-email" id="user-display-email">septiana.laoli@rwa.com</div>
+        <div class="profile-badge"><i class="fas fa-crown"></i> Mitra Supplier VIP (Akun Demo)</div>
+        
+        <div class="profile-menu">
+          <a href="#" class="profile-menu-item active"><i class="fas fa-receipt"></i> Riwayat Pesanan</a>
+          <a href="#" class="profile-menu-item" onclick="showToast('Fitur edit profil tersedia di versi production', 'info'); return false;"><i class="fas fa-user-edit"></i> Edit Profil & Alamat</a>
+          <a href="keranjang.html" class="profile-menu-item"><i class="fas fa-shopping-cart"></i> Keranjang Belanja</a>
+          <a href="#" class="profile-menu-item" id="btn-logout-demo" style="color: #ef4444; margin-top: 0.5rem;"><i class="fas fa-sign-out-alt"></i> Logout Akun Demo</a>
+        </div>
+      </aside>
+
+      <section class="orders-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin: 0;">Daftar Pesanan Anda</h3>
+          <button type="button" id="btn-add-dummy-order" class="btn btn-outline" style="border: 1px solid var(--primary-color); color: var(--primary-color); font-size: 0.75rem; padding: 0.3rem 0.75rem;">
+            <i class="fas fa-plus-circle"></i> + Buat Pesanan Dummy Tambahan
+          </button>
+        </div>
+
+        <div class="orders-tabs">
+          <button class="order-tab-btn active" data-filter="all">Semua Pesanan</button>
+          <button class="order-tab-btn" data-filter="pending">Menunggu Pembayaran</button>
+          <button class="order-tab-btn" data-filter="processing">Diproses / Dikirim</button>
+          <button class="order-tab-btn" data-filter="completed">Selesai</button>
+          <button class="order-tab-btn" data-filter="cancelled" style="color: #ef4444;">Dibatalkan</button>
+        </div>
+
+        <div id="orders-list-container">
+          
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="order-detail-modal">
+    <div class="modal-content" id="modal-content-area">
+      
+    </div>
+  </div>
+
+  <footer class="footer-v2">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="logo-brand" style="font-size: 1.5rem; margin-bottom: 1rem;">
+          <div class="logo-icon" style="width: 28px; height: 28px; font-size: 1rem;">R</div> RaraWangi
+        </h2>
+        <p style="color: #ffffff; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem;">
+          PT Rara Wangi Abadi adalah supplier utama kebutuhan kebersihan rumah tangga dan industri. Kami menjamin kualitas terbaik dengan harga pabrik.
+        </p>
+        <p style="color: #ffffff; font-size: 0.9rem;">
+          <i class="fas fa-map-marker-alt"></i> Jl. Pancasila Simpang Rawa Cangkuk No. 34 Medan Denai.
+        </p>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Jelajahi RWA</h3>
+        <div class="footer-links">
+          <a href="tentang-kami.html#tentang">Tentang Kami</a>
+          <a href="tentang-kami.html#karir">Karir</a>
+          <a href="tentang-kami.html#privasi">Kebijakan Privasi</a>
+          <a href="tentang-kami.html#syarat">Syarat & Ketentuan</a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Bantuan</h3>
+        <div class="footer-links">
+          <a href="pusat-bantuan.html#faq">Pusat Bantuan</a>
+          <a href="pusat-bantuan.html#cara-belanja">Cara Belanja</a>
+          <a href="pusat-bantuan.html#pengiriman">Pengiriman</a>
+          <a href="pusat-bantuan.html#lacak">Lacak Pesanan</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Ikuti Kami</h3>
+        <div class="footer-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-facebook-f" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-instagram" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-tiktok" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> TikTok</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-whatsapp" style="color: #ffffff !important; font-size: 0.95rem;"></i></span> WhatsApp</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 0.6rem;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #334155; border-radius: 6px; flex-shrink: 0;"><i class="fab fa-twitter" style="color: #ffffff !important; font-size: 0.9rem;"></i></span> X (Twitter)</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title" style="margin-bottom: 0.75rem;">Pembayaran</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">Alfa<span style="color: #0284c7 !important;">mart</span></span></div>
+          <div class="footer-logo-card"><span style="color: #ef4444 !important; font-weight: 900;">A <span style="color: #1e3a8a !important;">Alfamidi</span></span></div>
+          <div class="footer-logo-card"><span style="background: #2563eb !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">AMEX</span></div>
+          <div class="footer-logo-card"><span style="color: #0066AE !important; font-weight: 900; font-style: italic;">BCA</span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">BNI</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;">BRI</span></div>
+          <div class="footer-logo-card"><span style="color: #0d9488 !important; font-weight: 900;">BSI</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">CIMB</span></div>
+          <div class="footer-logo-card"><span style="background: #f97316 !important; color: white !important; padding: 1px 5px; border-radius: 2px; font-size: 0.65rem;">DANDAN</span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">Indo<span style="color: #dc2626 !important;">maret</span></span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;">JCB</span></div>
+          <div class="footer-logo-card"><span style="color: #1e3a8a !important; font-weight: 900;">mandiri</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;">SeaBank</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900;"><i class="fas fa-wallet" style="color: #ea580c !important;"></i> SPay</span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic; font-size: 0.85rem;">VISA</span></div>
+          <div class="footer-logo-card"><span style="color: #10b981 !important; font-weight: 900;">QRIS</span></div>
+        </div>
+
+        <h3 class="footer-title" style="margin-bottom: 0.75rem; margin-top: 1.25rem;">Pengiriman</h3>
+        <div class="footer-logo-grid">
+          <div class="footer-logo-card"><span style="color: #ec4899 !important; font-weight: 900;">anter<span style="color: #f97316 !important;">aja</span></span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-dove" style="color: #0284c7 !important;"></i> Bluebird</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900;"><i class="fas fa-motorcycle" style="color: #16a34a !important;"></i> gosend</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 800;">Grab<span style="font-weight:400;">Express</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">iD<span style="color:#1e293b !important; font-size:0.6rem;">EXPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #2563eb !important; font-weight: 900;">indo<span style="color:#dc2626 !important;">paket</span></span></div>
+          <div class="footer-logo-card"><span style="color: #1d4ed8 !important; font-weight: 900; font-style: italic;">JNE</span></div>
+          <div class="footer-logo-card"><span style="color: #16a34a !important; font-weight: 900; font-style: italic;">J&amp;T<span style="color:#1e293b !important; font-size:0.6rem;">CARGO</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">ninja<span style="color:#1e293b !important; font-size:0.6rem;">XPRESS</span></span></div>
+          <div class="footer-logo-card"><span style="color: #f97316 !important; font-weight: 900;">POS<span style="color:#1e3a8a !important;">IND</span></span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900;">SENTRAL</span></div>
+          <div class="footer-logo-card"><span style="color: #dc2626 !important; font-weight: 900; font-style: italic;">SICEPAT</span></div>
+          <div class="footer-logo-card"><span style="color: #ea580c !important; font-weight: 900; font-style: italic;">SPX</span></div>
+          <div class="footer-logo-card"><span style="color: #0284c7 !important; font-weight: 900;"><i class="fas fa-truck" style="color: #0284c7 !important;"></i> KARGO</span></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container text-center mt-8" style="color: #ffffff; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1.5rem;">
+      &copy; 2026 PT Rara Wangi Abadi. Dikembangkan untuk Tugas Akhir.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetId = urlParams.get('id');
+      const isNew = urlParams.get('new');
+
+      if (isNew === 'true') {
+        const banner = document.getElementById('new-order-banner');
+        if (banner) banner.style.display = 'flex';
+      }
+
+      let user = JSON.parse(localStorage.getItem('rwa_current_user'));
+      if (!user || user.name === 'Septiana Laoli (Demo TA)') {
+        user = {
+          name: 'Septiana Laoli (Akun Demo)',
+          email: 'septiana.laoli@rwa.com',
+          role: 'customer'
+        };
+        localStorage.setItem('rwa_current_user', JSON.stringify(user));
+      }
+
+      document.getElementById('user-display-name').textContent = user.name || 'Septiana Laoli';
+      document.getElementById('user-display-email').textContent = user.email || 'septiana.laoli@rwa.com';
+
+      let orders = JSON.parse(localStorage.getItem('rwa_orders')) || [];
+      if (orders.length === 0) {
+        orders = [
+          {
+            id: 'ORD-8821',
+            date: new Date(Date.now() - 86400000 * 2).toISOString(),
+            total: 135000,
+            subtotal: 120000,
+            shipping: 15000,
+            discount: 0,
+            status: 'shipped',
+            paymentMethod: 'cod',
+            items: [
+              { id: '1', name: 'Sabun Cuci Piring Jeruk Nipis 5L', price: 65000, quantity: 1, image: 'img/sabun-cuci-piring.png' },
+              { id: '3', name: 'Deterjen Cair Premium Lavender 5L', price: 55000, quantity: 1, image: 'img/deterjen-cair.png' }
+            ],
+            customer: { name: 'Septiana Laoli', phone: '0812-3456-7890', address: 'Jalan Merdeka No. 45', city: 'Medan', coords: '-3.5952, 98.6722' }
+          },
+          {
+            id: 'ORD-7402',
+            date: new Date(Date.now() - 86400000 * 5).toISOString(),
+            total: 210000,
+            subtotal: 220000,
+            shipping: 15000,
+            discount: 25000,
+            status: 'completed',
+            paymentMethod: 'transfer',
+            items: [
+              { id: '4', name: 'Deterjen Cair Khusus Mesin Cuci 5L', price: 110000, quantity: 2, image: 'img/deterjen-cair.png' }
+            ],
+            customer: { name: 'Septiana Laoli', phone: '0812-3456-7890', address: 'Jalan Merdeka No. 45', city: 'Medan', coords: '-3.5952, 98.6722' }
+          },
+          {
+            id: 'ORD-5190',
+            date: new Date(Date.now() - 86400000 * 7).toISOString(),
+            total: 90000,
+            subtotal: 75000,
+            shipping: 15000,
+            discount: 0,
+            status: 'cancelled',
+            paymentMethod: 'transfer',
+            items: [
+              { id: '2', name: 'Deterjen Cair Anti Bakteri Premium 1L', price: 25000, quantity: 3, image: 'img/deterjen-cair.png' }
+            ],
+            customer: { name: 'Septiana Laoli', phone: '0812-3456-7890', address: 'Jalan Merdeka No. 45', city: 'Medan', coords: '-3.5952, 98.6722' }
+          }
+        ];
+        localStorage.setItem('rwa_orders', JSON.stringify(orders));
+      }
+
+      let mutated = false;
+      orders.forEach(o => {
+        if (o.items && Array.isArray(o.items)) {
+          o.items.forEach(item => {
+            if (!item.image || item.image.includes('.jpg') || item.image.includes('wangi') || !item.image.startsWith('img/')) {
+              item.image = 'img/sabun-cuci-piring.png';
+              mutated = true;
+            }
+          });
+        }
+      });
+      if (mutated) {
+        localStorage.setItem('rwa_orders', JSON.stringify(orders));
+      }
+
+      const container = document.getElementById('orders-list-container');
+      let currentFilter = 'all';
+
+      const renderOrders = () => {
+        let filtered = orders;
+        if (currentFilter === 'all') {
+
+          filtered = orders.filter(o => o.status === 'pending');
+        } else if (currentFilter === 'processing') {
+          filtered = orders.filter(o => o.status === 'processing' || o.status === 'shipped');
+        } else {
+          filtered = orders.filter(o => o.status === currentFilter);
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 3rem 1rem; color: var(--text-secondary); background: white; border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
+              <i class="fas fa-box-open" style="font-size: 3.5rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+              <p style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">Belum ada pesanan dalam daftar ini.</p>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Pesanan yang telah dilunasi atau dibatalkan otomatis dipindahkan ke tab masing-masing agar tidak bertumpuk.</p>
+              <button type="button" onclick="document.getElementById('btn-add-dummy-order').click()" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700;">
+                <i class="fas fa-plus-circle"></i> + Buat Pesanan Dummy Baru
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(order => {
+          const statusMap = {
+            'pending': { label: 'Menunggu Pembayaran', class: 'status-pending' },
+            'processing': { label: 'Sedang Diproses', class: 'status-processing' },
+            'shipped': { label: 'Sedang Dikirim Kurir', class: 'status-shipped' },
+            'completed': { label: 'Selesai / Diterima', class: 'status-completed' },
+            'cancelled': { label: 'Dibatalkan', class: 'status-cancelled' }
+          };
+          const st = statusMap[order.status] || { label: order.status, class: 'status-pending' };
+          const dateStr = new Date(order.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+          const firstItem = order.items && order.items.length > 0 ? order.items[0] : { name: 'Produk Rara Wangi', price: order.total, quantity: 1, image: 'img/sabun-cuci-piring.png' };
+          const otherCount = (order.items?.length || 1) - 1;
+
+          return `
+            <div class="order-card" onclick="openOrderDetail('${order.id}')" style="cursor: pointer;">
+              <div class="order-header">
+                <div>
+                  <span class="order-id"><i class="fas fa-receipt"></i> ${order.id}</span>
+                  <div class="order-date">${dateStr}</div>
+                </div>
+                <span class="order-status-badge ${st.class}">${st.label}</span>
+              </div>
+
+              <div class="order-item-preview">
+                <img src="${firstItem.image || 'img/sabun-cuci-piring.png'}" alt="${firstItem.name}" class="order-item-img" onerror="this.onerror=null; this.src='img/sabun-cuci-piring.png';">
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">${firstItem.name}</div>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary);">${firstItem.quantity} barang x ${formatCurrency(firstItem.price)}</div>
+                  ${otherCount > 0 ? `<div style="font-size: 0.75rem; color: var(--primary-color); font-weight: 600; margin-top: 0.2rem;">+ ${otherCount} produk lainnya dalam pesanan ini</div>` : ''}
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-secondary);">Total Tagihan:</span>
+                  <span style="font-size: 1.1rem; font-weight: 800; color: var(--primary-color); margin-left: 0.4rem;">${formatCurrency(order.total)}</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="border: 1px solid var(--primary-color); color: var(--primary-color); padding: 0.4rem 1rem; font-size: 0.85rem; font-weight: 700;">
+                  Lihat Detail & Bayar &raquo;
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      document.querySelectorAll('.order-tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.order-tab-btn').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          currentFilter = e.target.dataset.filter;
+          renderOrders();
+        });
+      });
+
+      renderOrders();
+
+      window.openOrderDetail = (orderId) => {
+        const order = orders.find(o => o.id === orderId);
+        if (!order) return;
+
+        const modal = document.getElementById('order-detail-modal');
+        const content = document.getElementById('modal-content-area');
+
+        const statusMap = {
+          'pending': { label: 'Menunggu Pembayaran', step: 2 },
+          'processing': { label: 'Sedang Diproses Admin', step: 3 },
+          'shipped': { label: 'Sedang Dikirim Kurir', step: 3 },
+          'completed': { label: 'Selesai / Diterima', step: 4 },
+          'cancelled': { label: 'Pesanan Dibatalkan', step: 1 }
+        };
+        const st = statusMap[order.status] || { label: order.status, step: 2 };
+        const dateStr = new Date(order.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        const canPrint = order.status !== 'pending' && order.status !== 'cancelled';
+        const printBtnHtml = canPrint ? `
+          <button onclick="window.print()" class="btn" style="background: #ecfdf5; border: 1px solid var(--primary-color); color: var(--primary-color); padding: 0.4rem 0.9rem; font-size: 0.825rem; font-weight: 700; border-radius: var(--radius-md); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 1px 2px rgba(16, 185, 129, 0.1);">
+            <i class="fas fa-print"></i> Cetak Invoice
+          </button>
+        ` : `
+          <button onclick="showToast('❌ Cetak invoice hanya tersedia setelah pesanan Lunas / Terverifikasi!', 'error')" class="btn" style="border: 1px solid #cbd5e1; color: #94a3b8; background: #f1f5f9; padding: 0.4rem 0.9rem; font-size: 0.825rem; font-weight: 700; border-radius: var(--radius-md); cursor: not-allowed; display: inline-flex; align-items: center; gap: 0.4rem;" title="Menunggu pembayaran lunas">
+            <i class="fas fa-lock"></i> Cetak Invoice (Terkunci)
+          </button>
+        `;
+
+        let paymentHtml = '';
+        if (order.status === 'pending') {
+          if (order.paymentMethod === 'qris') {
+            paymentHtml = `
+              <div class="payment-action-box" style="text-align: center; border-color: #3b82f6; background: #eff6ff;">
+                <h4 style="color: #1e40af; font-weight: 800; margin-bottom: 0.5rem;"><i class="fas fa-qrcode"></i> Scan QRIS untuk Pembayaran</h4>
+                <p style="font-size: 0.85rem; color: #1e3a8a; margin-bottom: 1rem;">Scan kode di bawah menggunakan <strong>GoPay, OVO, Dana, LinkAja, atau Mobile Banking</strong> apa pun.</p>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: var(--radius-md); display: inline-block; box-shadow: var(--shadow-md); border: 2px solid #60a5fa; margin-bottom: 1rem;">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=RWA-${order.id}-${order.total}" alt="QRIS Rara Wangi" style="width: 180px; height: 180px;">
+                  <div style="font-weight: 800; font-size: 1rem; margin-top: 0.5rem; color: #1e40af;">PT RARA WANGI ABADI</div>
+                  <div style="font-size: 1.15rem; font-weight: 800; color: #ef4444; margin-top: 0.2rem;">${formatCurrency(order.total)}</div>
+                </div>
+
+                <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">Sisa Waktu Pembayaran: <strong style="color: #ef4444;">14:58</strong></div>
+
+                <button type="button" onclick="simulatePaymentSuccess('${order.id}', 'qris')" class="btn btn-primary" style="background: #10b981; border-color: #10b981; padding: 0.75rem 1.5rem; font-weight: 700; width: 100%;">
+                  ⚡ Simulasikan Scan QRIS Berhasil (Akun Demo)
+                </button>
+              </div>
+            `;
+          } else if (order.paymentMethod === 'transfer') {
+            paymentHtml = `
+              <div class="payment-action-box" style="border-color: #10b981; background: #ecfdf5;">
+                <h4 style="color: #065f46; font-weight: 800; margin-bottom: 0.5rem;"><i class="fas fa-university"></i> Instruksi Transfer Bank</h4>
+                <p style="font-size: 0.85rem; color: #047857; margin-bottom: 1rem;">Silakan transfer tepat sebesar <strong>${formatCurrency(order.total)}</strong> ke salah satu rekening resmi di bawah ini:</p>
+                
+                <div style="background: white; padding: 1rem; border-radius: var(--radius-md); border: 1px solid #6ee7b7; margin-bottom: 1rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                    <div><strong style="color: #047857;">BANK BCA</strong> <span style="font-size: 0.8rem; color: #64748b;">(Cabang Medan)</span></div>
+                    <button onclick="navigator.clipboard.writeText('0981234567'); showToast('Nomor rekening BCA disalin!', 'success')" style="background:none; border:none; color:#2563eb; font-weight:700; cursor:pointer;"><i class="far fa-copy"></i> Salin</button>
+                  </div>
+                  <div style="font-size: 1.1rem; font-family: monospace; font-weight: 800; color: #1e293b;">098-123-4567</div>
+                  <div style="font-size: 0.85rem; color: #64748b;">a.n PT Rara Wangi Abadi</div>
+                </div>
+
+                <div style="background: white; padding: 1rem; border-radius: var(--radius-md); border: 1px solid #6ee7b7; margin-bottom: 1.2rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div><strong style="color: #047857;">BANK MANDIRI</strong></div>
+                    <button onclick="navigator.clipboard.writeText('1060009876543'); showToast('Nomor rekening Mandiri disalin!', 'success')" style="background:none; border:none; color:#2563eb; font-weight:700; cursor:pointer;"><i class="far fa-copy"></i> Salin</button>
+                  </div>
+                  <div style="font-size: 1.1rem; font-family: monospace; font-weight: 800; color: #1e293b;">106-000-987-6543</div>
+                  <div style="font-size: 0.85rem; color: #64748b;">a.n PT Rara Wangi Abadi</div>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                  <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Rara%20Wangi,%20saya%20konfirmasi%20pembayaran%20untuk%20pesanan%20${order.id}%20sebesar%20${formatCurrency(order.total)}" target="_blank" class="btn" style="flex: 1; background: #25d366; color: white; text-align: center; font-weight: 700; padding: 0.75rem;">
+                    <i class="fab fa-whatsapp"></i> Konfirmasi ke WA Admin
+                  </a>
+                  <button type="button" onclick="simulatePaymentSuccess('${order.id}', 'transfer')" class="btn btn-primary" style="flex: 1; padding: 0.75rem; font-weight: 700;">
+                    📤 Simulasikan Upload Bukti (Demo)
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (order.paymentMethod === 'cc') {
+            paymentHtml = `
+              <div class="payment-action-box" style="border-color: #10b981; background: #ecfdf5; text-align: center;">
+                <h4 style="color: #065f46; font-weight: 800; margin-bottom: 0.5rem;"><i class="fas fa-check-circle"></i> Pembayaran Kartu Kredit Lunas</h4>
+                <p style="font-size: 0.9rem; color: #047857; margin: 0;">Kartu Kredit/Debit Anda telah diverifikasi secara aman oleh sistem gateway. Pesanan segera diproses untuk pengiriman.</p>
+              </div>
+            `;
+          } else if (order.paymentMethod === 'cod') {
+            paymentHtml = `
+              <div class="payment-action-box" style="border-color: #f59e0b; background: #fef3c7; text-align: center;">
+                <h4 style="color: #92400e; font-weight: 800; margin-bottom: 0.5rem;"><i class="fas fa-hand-holding-usd"></i> Bayar di Tempat (COD)</h4>
+                <p style="font-size: 0.9rem; color: #92400e; margin: 0;">Silakan siapkan uang tunai sebesar <strong>${formatCurrency(order.total)}</strong> untuk dibayarkan langsung kepada kurir saat barang sampai di lokasi Anda.</p>
+              </div>
+            `;
+          }
+        } else if (order.status === 'cancelled') {
+          paymentHtml = `
+            <div class="payment-action-box" style="border-color: #ef4444; background: #fef2f2; text-align: center;">
+              <h4 style="color: #991b1b; font-weight: 800; margin-bottom: 0.3rem;"><i class="fas fa-times-circle"></i> Pesanan Dibatalkan</h4>
+              <p style="font-size: 0.85rem; color: #b91c1c; margin: 0;">Pesanan ini telah dibatalkan oleh Anda atau sistem. Tidak ada tagihan yang harus dibayar.</p>
+            </div>
+          `;
+        } else {
+          paymentHtml = `
+            <div class="payment-action-box" style="border-color: #10b981; background: #ecfdf5; text-align: center;">
+              <h4 style="color: #065f46; font-weight: 800; margin-bottom: 0.3rem;"><i class="fas fa-check-circle"></i> Pembayaran Terverifikasi Lunas</h4>
+              <p style="font-size: 0.85rem; color: #047857; margin: 0;">Pesanan dalam status: <strong>${st.label}</strong>.</p>
+            </div>
+          `;
+        }
+
+        const step1Class = 'completed';
+        const step2Class = st.step >= 2 ? (st.step > 2 ? 'completed' : 'active') : '';
+        const step3Class = st.step >= 3 ? (st.step > 3 ? 'completed' : 'active') : '';
+        const step4Class = st.step >= 4 ? 'completed' : '';
+
+        const itemsHtml = (order.items || []).map(item => `
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding: 0.75rem 0;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <img src="${item.image || 'img/sabun-cuci-piring.png'}" alt="${item.name}" style="width: 50px; height: 50px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color);" onerror="this.onerror=null; this.src='img/sabun-cuci-piring.png';">
+              <div>
+                <div style="font-weight: 700; color: var(--text-primary); font-size: 0.9rem;">${item.name}</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">${item.quantity} x ${formatCurrency(item.price)}</div>
+              </div>
+            </div>
+            <div style="font-weight: 700; color: var(--text-primary);">${formatCurrency(item.price * item.quantity)}</div>
+          </div>
+        `).join('');
+
+        content.innerHTML = `
+          <button class="modal-close" onclick="closeOrderDetail()">&times;</button>
+          
+          <div style="border-bottom: 2px dashed var(--border-color); padding-bottom: 1.2rem; margin-bottom: 1.5rem; padding-right: 3rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--primary-color); margin: 0; line-height: 1.2;">Detail Pesanan #${order.id}</h2>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;"><i class="far fa-calendar-alt"></i> ${dateStr}</div>
+              </div>
+              <div>
+                ${printBtnHtml}
+              </div>
+            </div>
+          </div>
+
+          ${order.status !== 'cancelled' ? `
+          <div class="stepper-container">
+            <div class="stepper-line"></div>
+            <div class="stepper-step ${step1Class}">
+              <div class="step-circle"><i class="fas fa-clipboard-check"></i></div>
+              <div class="step-label">Dibuat</div>
+            </div>
+            <div class="stepper-step ${step2Class}">
+              <div class="step-circle"><i class="fas fa-wallet"></i></div>
+              <div class="step-label">Pembayaran</div>
+            </div>
+            <div class="stepper-step ${step3Class}">
+              <div class="step-circle"><i class="fas fa-box"></i></div>
+              <div class="step-label">Diproses/Dikirim</div>
+            </div>
+            <div class="stepper-step ${step4Class}">
+              <div class="step-circle"><i class="fas fa-flag-checkered"></i></div>
+              <div class="step-label">Selesai</div>
+            </div>
+          </div>
+          ` : ''}
+
+          ${paymentHtml}
+
+          <div style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <h4 style="font-size: 0.95rem; font-weight: 800; color: #1e3a8a; margin: 0;"><i class="fas fa-shipping-fast" style="color: #2563eb;"></i> Informasi Resi & Pengiriman</h4>
+              <span style="background: #2563eb; color: white; padding: 2px 10px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700;">${order.courier || 'J&T Express Cargo'}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.9rem;">
+              <div><strong>No. Resi:</strong> <span style="font-family: monospace; font-size: 1rem; color: #1e40af; font-weight: 800;">${order.resi || 'RWA-' + (order.id.replace('ORD-', '2026-'))}</span></div>
+              <div style="color: #047857; font-weight: 700;"><i class="fas fa-check-circle"></i> ${order.shippingStatus || (order.status === 'completed' ? 'Tiba di Tujuan (Selesai)' : order.status === 'shipped' ? 'Sedang Dikirim Kurir Kargo' : 'Sedang Dikemas (Gudang Pabrik)')}</div>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Alamat Tujuan Pengiriman</h4>
+            <div style="font-weight: 700; color: var(--text-primary);">${order.customer?.name || 'Septiana Laoli'} (<i class="fab fa-whatsapp"></i> ${order.customer?.phone || '0812-3456-7890'})</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">${order.customer?.address || 'Jalan Merdeka No. 45'}, ${order.customer?.city || 'Medan'}</div>
+            ${order.customer?.coords ? `<div style="font-size: 0.75rem; color: var(--primary-color); font-family: monospace; margin-top: 0.4rem;"><i class="fas fa-globe"></i> Koordinat Peta: ${order.customer.coords}</div>` : ''}
+          </div>
+
+          <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;"><i class="fas fa-shopping-bag"></i> Rincian Barang (${order.items?.length || 1} produk)</h4>
+          <div style="margin-bottom: 1.5rem;">
+            ${itemsHtml}
+          </div>
+
+          <div style="background: var(--bg-color); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+              <span>Subtotal Produk</span>
+              <span>${formatCurrency(order.subtotal || order.total - 15000)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+              <span>Ongkos Kirim (Flat)</span>
+              <span>${formatCurrency(order.shipping !== undefined ? order.shipping : 15000)}</span>
+            </div>
+            ${order.discount ? `
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #16a34a; font-weight: 700; margin-bottom: 0.5rem;">
+              <span>Diskon Voucher</span>
+              <span>- ${formatCurrency(order.discount)}</span>
+            </div>` : ''}
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; color: var(--text-primary); border-top: 1px solid var(--border-color); padding-top: 0.75rem; margin-top: 0.5rem;">
+              <span>Total Tagihan Akhir</span>
+              <span style="color: var(--primary-color);">${formatCurrency(order.total)}</span>
+            </div>
+
+            ${order.status === 'pending' ? `
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; border-top: 1px dashed var(--border-color); padding-top: 1.25rem; flex-wrap: wrap;">
+              <button type="button" onclick="simulatePaymentSuccess('${order.id}', 'Bayar Langsung')" class="btn btn-primary" style="flex: 2; padding: 0.85rem; font-size: 0.95rem; font-weight: 800; background: #10b981; border-color: #10b981; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+                <i class="fas fa-check-circle"></i> Lunasi / Lakukan Pembayaran (Demo)
+              </button>
+              <button type="button" onclick="simulateOrderCancel('${order.id}')" class="btn btn-outline" style="flex: 1; padding: 0.85rem; font-size: 0.95rem; font-weight: 700; border: 1px solid #ef4444; color: #ef4444; background: #fef2f2; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                <i class="fas fa-times-circle"></i> Batalkan Pesanan
+              </button>
+            </div>
+            ` : ''}
+          </div>
+        `;
+
+        modal.classList.add('active');
+      };
+
+      window.closeOrderDetail = () => {
+        document.getElementById('order-detail-modal').classList.remove('active');
+      };
+
+      const switchTabTo = (filterName) => {
+        document.querySelectorAll('.order-tab-btn').forEach(b => {
+          if (b.dataset.filter === filterName) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+        currentFilter = filterName;
+        renderOrders();
+      };
+
+      window.simulatePaymentSuccess = (orderId, type) => {
+        const idx = orders.findIndex(o => o.id === orderId);
+        if (idx !== -1) {
+          orders[idx].status = 'processing';
+          localStorage.setItem('rwa_orders', JSON.stringify(orders));
+          showToast(`✅ Pembayaran Berhasil! Pesanan dipindahkan ke tab Diproses / Dikirim.`, 'success');
+          closeOrderDetail();
+          switchTabTo('processing');
+        }
+      };
+
+      window.simulateOrderCancel = (orderId) => {
+        if (!confirm(`Apakah Anda yakin ingin membatalkan pesanan #${orderId} ini?`)) return;
+        const idx = orders.findIndex(o => o.id === orderId);
+        if (idx !== -1) {
+          orders[idx].status = 'cancelled';
+          localStorage.setItem('rwa_orders', JSON.stringify(orders));
+          showToast(`❌ Pesanan #${orderId} dibatalkan & dipindahkan ke tab Dibatalkan.`, 'info');
+          closeOrderDetail();
+          switchTabTo('cancelled');
+        }
+      };
+
+      document.getElementById('btn-add-dummy-order').addEventListener('click', () => {
+        const dummyId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+        const newDummy = {
+          id: dummyId,
+          date: new Date().toISOString(),
+          total: 165000,
+          subtotal: 150000,
+          shipping: 15000,
+          discount: 0,
+          status: 'pending',
+          paymentMethod: 'qris',
+          items: [
+            { id: '2', name: 'Sabun Lantai Wangi Sereh Anti Nyamuk', price: 60000, quantity: 1, image: 'img/sabun-lantai.png' },
+            { id: '5', name: 'Paket Usaha Bahan Sabun Cuci Piring 15L', price: 90000, quantity: 1, image: 'img/bahan-racikan.png' }
+          ],
+          customer: { name: 'Septiana Laoli', phone: '0812-3456-7890', address: 'Jalan Merdeka No. 45', city: 'Medan', coords: '-3.5952, 98.6722' }
+        };
+        orders.unshift(newDummy);
+        localStorage.setItem('rwa_orders', JSON.stringify(orders));
+        showToast(`🎉 Pesanan dummy baru #${dummyId} berhasil dibuat!`, 'success');
+        renderOrders();
+      });
+
+      document.getElementById('btn-logout-demo').addEventListener('click', () => {
+        localStorage.removeItem('rwa_current_user');
+        showToast('Berhasil logout dari akun demo.', 'info');
+        setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+      });
+
+      if (targetId) {
+        setTimeout(() => { openOrderDetail(targetId); }, 300);
+      }
+    });
+  </script>
+</body>
+</html>

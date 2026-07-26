@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PT Rara Wangi Abadi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .auth-page {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .auth-container {
+      background: var(--surface-color);
+      width: 100%;
+      max-width: 400px;
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      margin: 2rem;
+    }
+    
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .auth-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+      color: white;
+      font-size: 2rem;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+    
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-header">
+        <a href="index.html" class="auth-logo">R</a>
+        <h1 class="auth-title">Masuk ke Akun Anda</h1>
+      </div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" required placeholder="email@contoh.com">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" style="display: flex; justify-content: space-between;">
+            Password
+            <a href="#" style="font-size: 0.875rem; font-weight: normal;">Lupa Password?</a>
+          </label>
+          <input type="password" class="form-control" required placeholder="Masukkan password">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.875rem; margin-top: 1rem;">Login</button>
+      </form>
+      
+      <div style="margin-top: 1.5rem; border-top: 1px dashed var(--border-color); padding-top: 1.25rem; text-align: center;">
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase;">Akses Cepat Pengujian (Untuk Dosen Pembimbing)</div>
+        <button type="button" id="btn-demo-login" class="btn" style="width: 100%; background: #ecfdf5; border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 700; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s;">
+          <i class="fas fa-bolt"></i> Login Cepat Akun Demo (Septiana Laoli)
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        Belum punya akun? <a href="register.html">Daftar sekarang</a>
+        <br><br>
+        <a href="admin/index.html" style="color: var(--text-secondary);"><i class="fas fa-lock"></i> Login sebagai Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginSuccess = () => {
+      const user = {
+        name: 'Septiana Laoli (Akun Demo)',
+        email: 'septiana.laoli@rwa.com',
+        role: 'customer'
+      };
+      localStorage.setItem('rwa_current_user', JSON.stringify(user));
+      alert('Selamat Datang, Septiana Laoli! Anda berhasil masuk ke Akun Demo.');
+      window.location.href = 'riwayat-pesanan.html';
+    };
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginSuccess();
+    });
+
+    document.getElementById('btn-demo-login').addEventListener('click', () => {
+      loginSuccess();
+    });
+  </script>
+</body>
+</html>
